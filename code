@@ -1,0 +1,21 @@
+import argparse
+from matcher import QueryMatcher
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Fast Query Matching System (FQM)")
+    parser.add_argument("--query", type=str, required=True, help="Input query")
+    args = parser.parse_args()
+
+    matcher = QueryMatcher()
+    results = matcher.match(args.query)
+
+    print("\n🔍 Results:")
+    for r in results:
+        print(f"- {r}")
+
+
+if __name__ == "__main__":
+    main()
+
+
