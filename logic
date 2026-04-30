@@ -1,0 +1,30 @@
+import json
+import os
+
+
+class QueryMatcher:
+    def __init__(self, data_path="data/sample_data.json"):
+        self.data = self.load_data(data_path)
+
+    def load_data(self, path):
+        if not os.path.exists(path):
+            print("⚠️ Data file not found. Using default data.")
+            return [
+                "apple fruit",
+                "banana fruit",
+                "python programming",
+                "docker container",
+                "machine learning",
+            ]
+        with open(path, "r") as f:
+            return json.load(f)
+
+    def match(self, query):
+        query = query.lower()
+        results = []
+
+        for item in self.data:
+            if query in item.lower():
+                results.append(item)
+
+        return results if results else ["No match found"]
